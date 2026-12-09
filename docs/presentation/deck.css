@@ -102,3 +102,74 @@ td { border-bottom: 1px solid var(--color-border); padding: .9vh .6vw; font-size
 /* Verdict */
 .verdict { font-size: 4.2vh; font-weight: 800; color: var(--color-text-strong); }
 .quote { font-size: 2.8vh; color: var(--color-text-secondary); border-inline-start: 3px solid var(--color-border); padding-inline-start: 1vw; }
+
+/* ───────── Prompt map — a real prompt, parameter by parameter (skills.html) ─────────
+   The course's "one prompt, seven parameters" slide, on Guardio's tokens. Each parameter has a
+   colour for the dark prompt card (--c) and one for the light legend (--cl). Triggers and tools,
+   and context and success, share a colour: on any one slide only one of each pair is in the prompt;
+   the other is an addition, and additions are always green. Driven by the script in skills.html. */
+/* --u is 1% of the slide's height (the slide is 16:9 and fits the window), so the card holds on 16:10
+   screens too, where 1vh is taller than 1% of the slide. */
+.promptmap { --u: min(1vh, .5625vw); gap: calc(2 * var(--u)); }
+/* the deck's padding is a % of the window's width; on ultra-wide screens that is wider than the slide, so use the slide's own size (same result up to 16:9) */
+.slide.promptmap { padding: calc(4.2 * 1.7778 * var(--u)) calc(5.5 * 1.7778 * var(--u)) calc(5.2 * 1.7778 * var(--u)); }
+.promptmap .eyebrow { font-size: calc(2 * var(--u)); }
+.promptmap .h2 { font-size: calc(4.3 * var(--u)); }
+.promptmap .h2 .soft { color: var(--color-text-secondary); }
+.promptmap [data-el="persona"]  { --c: var(--color-background);    --cl: var(--color-text-strong); }
+.promptmap [data-el="purpose"]  { --c: var(--color-success-bright); --cl: var(--color-success); }
+.promptmap [data-el="method"]   { --c: var(--color-progress-start); --cl: var(--color-info); }
+.promptmap [data-el="triggers"], .promptmap [data-el="tools"]   { --c: var(--color-warning);   --cl: var(--color-warning); }
+.promptmap [data-el="context"],  .promptmap [data-el="success"] { --c: var(--color-hero-risk); --cl: var(--color-hero-risk); }
+
+.pm-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.62fr 1fr; gap: calc(1.8 * 1.78 * var(--u)); }
+
+/* the prompt card */
+.pm-term { background: var(--color-text-strong); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; min-height: 0; cursor: pointer; }
+.pm-chrome { display: flex; align-items: center; gap: calc(.9 * 1.78 * var(--u)); padding: calc(1.2 * var(--u)) calc(1.2 * 1.78 * var(--u)); background: #18181b; border-bottom: 1px solid #27272a; flex: 0 0 auto; }
+.pm-cmd { font-family: var(--mono); font-size: calc(1.9 * var(--u)); color: #93c5fd; background: rgba(147, 197, 253, .12); padding: calc(.35 * var(--u)) calc(.7 * 1.78 * var(--u)); border-radius: 6px; direction: ltr; }
+.pm-who { font-size: calc(1.75 * var(--u)); color: #a1a1aa; }
+.pm-hint { margin-inline-start: auto; font-size: calc(1.75 * var(--u)); font-weight: 500; color: var(--color-success-bright); animation: pm-blink 1.4s infinite; }
+@keyframes pm-blink { 50% { opacity: 0; } }
+.pm-body { flex: 1; min-height: 0; overflow-y: auto; padding: calc(2 * var(--u)) calc(1.5 * 1.78 * var(--u)); direction: ltr; text-align: left; }
+.pm-prompt { font-family: var(--mono); font-size: calc(1.9 * var(--u)); line-height: 1.58; color: #71717a; white-space: pre-wrap; }
+.pm-body::-webkit-scrollbar { width: 8px; }
+.pm-body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .1); border-radius: 4px; }
+
+/* prompt segments — dim until their turn */
+.pm-prompt .seg { border-radius: 4px; padding: calc(.1 * var(--u)) calc(.15 * 1.78 * var(--u)); transition: color .4s ease, background .4s ease, box-shadow .4s ease; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.pm-prompt .seg.lit { color: #fff; background: color-mix(in srgb, var(--c) 22%, transparent); box-shadow: inset 0 -3px 0 var(--c); }
+
+/* what was missing */
+.pm-addhead { margin-top: calc(1.5 * var(--u)); direction: rtl; text-align: right; font-size: calc(1.85 * var(--u)); font-weight: 600; color: var(--color-success-bright); opacity: 0; transition: opacity .4s ease; }
+.pm-addhead.lit { opacity: 1; }
+.pm-add { margin-top: calc(.9 * var(--u)); padding: calc(.8 * var(--u)) calc(1 * 1.78 * var(--u)); border-radius: 10px; font-family: var(--mono); font-size: calc(1.9 * var(--u)); line-height: 1.5; color: #dcfce7; background: color-mix(in srgb, var(--color-success-bright) 12%, transparent); border: 1px solid color-mix(in srgb, var(--color-success-bright) 35%, transparent); opacity: 0; transform: translateY(calc(1 * var(--u))); transition: opacity .45s ease, transform .45s ease; }
+.pm-add.lit { opacity: 1; transform: none; }
+.pm-add .plus { color: var(--color-success-bright); font-weight: 700; margin-inline-end: calc(.7 * 1.78 * var(--u)); }
+.pm-add .src { display: block; margin-top: calc(.2 * var(--u)); direction: rtl; text-align: right; font-family: var(--font); font-size: calc(1.55 * var(--u)); color: #86efac; }
+.pm-foot { flex: 0 0 auto; padding: calc(1.1 * var(--u)) calc(1.2 * 1.78 * var(--u)); border-top: 1px solid #27272a; font-size: calc(1.6 * var(--u)); color: #a1a1aa; }
+.pm-foot .ltr { font-family: var(--mono); }
+
+/* the seven parameters */
+.pm-legend { display: flex; flex-direction: column; gap: calc(.75 * var(--u)); min-height: 0; }
+.pm-item { flex: 1; min-height: 0; display: grid; grid-template-columns: calc(3.4 * var(--u)) 1fr; gap: calc(.9 * 1.78 * var(--u)); align-items: center; padding: calc(.6 * var(--u)) calc(1 * 1.78 * var(--u)); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; opacity: .3; filter: saturate(.2); transition: opacity .4s ease, filter .4s ease, border-color .4s ease, background .4s ease; }
+.pm-item.lit { opacity: 1; filter: none; border-color: var(--cl); }
+.pm-item .pk { font-family: var(--mono); font-size: calc(1.8 * var(--u)); color: var(--color-text-secondary); text-align: center; }
+.pm-item.lit .pk { color: var(--cl); font-weight: 600; }
+.pm-item .pt { display: block; font-family: var(--latin); font-size: calc(2.15 * var(--u)); font-weight: 600; color: var(--color-text-strong); direction: ltr; text-align: right; }
+.pm-item .pd { display: block; font-size: calc(1.85 * var(--u)); line-height: 1.35; color: var(--color-text-secondary); }
+.pm-item .pd em { font-style: normal; font-weight: 600; color: var(--color-text-strong); }
+.pm-item.added.lit { border-color: var(--color-success); background: var(--color-success-subtle); }
+.pm-item.added.lit .pk { color: var(--color-success); }
+
+/* the narration bar (the per-step texts sit in a hidden list; lists are display:grid, so hide it here) */
+.pm-notes { display: none; }
+.pm-note { flex: 0 0 auto; min-height: calc(6.4 * var(--u)); display: flex; align-items: center; padding: calc(1.2 * var(--u)) calc(1.6 * 1.78 * var(--u)); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; font-size: calc(2.35 * var(--u)); line-height: 1.4; color: var(--color-text-secondary); }
+.pm-note strong { color: var(--color-text-strong); font-weight: 600; }
+.pm-note em { font-style: normal; font-family: var(--latin); color: var(--color-text-strong); }
+.pm-note.done { background: var(--color-success-subtle); border-color: var(--color-success); color: var(--color-success-subtle-foreground); }
+.pm-note.done strong { color: var(--color-success-subtle-foreground); }
+@media (prefers-reduced-motion: reduce) {
+  .pm-hint { animation: none; }
+  .pm-prompt .seg, .pm-add, .pm-addhead, .pm-item { transition: none; }
+}
