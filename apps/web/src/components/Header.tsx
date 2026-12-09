@@ -1,17 +1,19 @@
 import chevronDown from '@guardio/assets/home/d-chevron-down-sm.svg'
 import help from '@guardio/assets/home/d-circle-help.svg'
 import logo from '@guardio/assets/home/logo.svg'
-import { account } from '@guardio/data'
+import { account, todosPage } from '@guardio/data'
 
 import { href } from '../router'
-import { Avatar } from './ui'
+import { Avatar, CountBadge } from './ui'
 
 type NavId = 'home' | 'todos' | 'assets' | 'activity'
 
 // My Assets and Activity have no page yet, so they still lead Home.
-const NAV: { id: NavId; label: string; href: string; menu?: boolean }[] = [
+// Not in Figma: "To do" carries the open count, as the mobile tab bar marks To do's.
+// Grey CountBadge, not the mobile red dot: red belongs to At risk.
+const NAV: { id: NavId; label: string; href: string; menu?: boolean; count?: number }[] = [
   { id: 'home', label: 'Home', href: href.home },
-  { id: 'todos', label: 'To do', href: href.todos() },
+  { id: 'todos', label: 'To do', href: href.todos(), count: todosPage.openCount },
   { id: 'assets', label: 'My Assets', href: href.home, menu: true },
   { id: 'activity', label: 'Activity', href: href.home },
 ]
@@ -31,11 +33,13 @@ export function Header({ minimal = false, active = 'home' }: { minimal?: boolean
                 key={item.label}
                 href={item.href}
                 aria-current={item.id === active ? 'page' : undefined}
-                className={`flex items-center gap-1 rounded-sm px-4 py-2 text-body-lg text-text-primary ${
+                aria-label={item.count ? `${item.label}, ${item.count} open` : undefined}
+                className={`flex items-center ${item.count ? 'gap-2' : 'gap-1'} rounded-sm px-4 py-2 text-body-lg text-text-primary ${
                   item.id === active ? 'bg-accent font-medium' : 'hover:bg-surface'
                 }`}
               >
                 {item.label}
+                {item.count ? <CountBadge>{item.count}</CountBadge> : null}
                 {item.menu && <img src={chevronDown} alt="" />}
               </a>
             ))}

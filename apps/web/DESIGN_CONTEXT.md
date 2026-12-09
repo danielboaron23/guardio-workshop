@@ -22,7 +22,7 @@ _Last detected: 2026-11-25 · Scope: apps/web (with the shared packages/tokens, 
 - Core components + variants (`apps/web/src/components/`):
   - `ui.tsx`: `Card`, `CardHeader` (title + optional `CountBadge`), `SectionTitle`, `CountBadge`, `InfoBadge` (blue pill), `IconTile` (40×40, device icon or brand logo by `IconKey`), `TextLink`, `Avatar` (sm/md/lg; neutral/amber/primary), `StatusBadge` (ON/OFF only), `Tabs` (underline tabs, link-based).
   - `settings-ui.tsx`: `CollapsibleCard` (label/title/summary, Settings-sized padding), `IconText`, `Divider`, `Switch`, `ToggleGroups`, `Field`, `Button` (primary / outline / destructive).
-  - `Header.tsx`: logo, nav (Home, To do, My Assets ▾, Activity), Beta pill, help, avatar → Settings. `minimal` variant.
+  - `Header.tsx`: logo, nav (Home, To do + open count, My Assets ▾, Activity), Beta pill, help, avatar → Settings. `minimal` variant.
   - Home patterns (`screens/Home.tsx`): `ProtectionStatus`, `SetupProgress`, `StatCard`, `Todos` (the to-dos table), `AssetGroupCard`.
   - Added for the To-dos page (2026-11-25):
     - `ui.tsx`: `StatusBadge` now also takes `status`: `fixed` | `checking` | `later`. `TextLink` now takes `href`, `onClick` (renders a button) and `size` (`lg` | `md`).
@@ -76,3 +76,4 @@ _Last detected: 2026-11-25 · Scope: apps/web (with the shared packages/tokens, 
 - 2026-11-25 — INVENT `StepList` (numbered steps for fixes outside Guardio). Flagged in the approved spec; proposed back to the system. Anatomy: a number in a bordered circle (`label-sm`, `text-secondary`) and one short `body-md` sentence per step.
 - 2026-11-25 — Data: `IconKey` + gmail, google, facebook, instagram, spotify, tiktok, apple (logos already in `packages/assets/home`). New `packages/data/src/todos.ts`.
 - 2026-11-25 — Step 7, concepts A (Next up) and C (Fix by kind): fully within the existing design system. The step 6 additions were reused; nothing new was extended or invented. Considered and skipped: a linear progress bar (would have been an INVENT). Counts say it instead ("1 of 33 done"), as the research advised.
+- 2026-12-08 — REUSE `CountBadge` in `Header`: "To do" shows the open count (`todosPage.openCount`, same 56 as Home), as the mobile tab bar marks To do's. Grey, not the mobile red dot: red belongs to At risk. Known gap: on the To-dos page the grey badge sits on the grey active item, so the pill shape fades (the number still reads).
