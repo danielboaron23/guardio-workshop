@@ -143,7 +143,7 @@ What changed:
   - **Fit:** with every addition showing, the prompt card does not scroll and the list doesn't clip. Checked at 1920×1080, 1600×900, 1512×900, 1440×900, 1280×800, 1024×768 and 2560×1080, and inside the hub in the narrow browser pane (582×670).
   - **Unchanged:** the workflow deck (26 slides) still steps normally. The hub loads `skills.html` with 13 slides and two prompt maps. No console errors.
   - **The prompts:** they match `process/01` and `process/02` word for word.
-  - **Not yet published:** this round has not been pushed to GitHub Pages.
+  - **Published:** Daniel answered "כן, לפרסם". It went out in PR #3 (https://github.com/danielboaron23/guardio-workshop/pull/3), merged to `main`, and Pages built merge commit `8c06e88`. The live `skills.html`, `deck.css` and `deck.js` are byte-for-byte the files checked locally.
 
 ## 8. What did not work
 
