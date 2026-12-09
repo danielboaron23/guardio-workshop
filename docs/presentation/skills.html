@@ -67,18 +67,50 @@
   </aside>
 </section>
 
-<!-- 4 — PM: the prompt -->
-<section class="slide" data-chapter="1">
+<!-- 4 — PM: the prompt, parameter by parameter (the course's "one prompt, seven parameters") -->
+<section class="slide promptmap" data-chapter="1" data-steps="7" data-order="persona purpose triggers context method tools success">
   <p class="eyebrow">סקיל 1 · <span class="ltr">guardio-pm</span> · הפרומפט</p>
-  <h2 class="h2">ה-PM התחיל מפסקה אחת וקישור ל-repo</h2>
-  <div class="prompt" style="white-space:pre-wrap; font-size:2.4vh"><span class="who">דניאל כתב:</span><span class="cmd">/skill-creator</span> i want to be a product manager that will help me create specs or PRDs and help me think about new features and new screens I want to build in this project. It will be connected to the code structure, the design system, and every context we have in this  repo. The main reason: help me characterize and make better decisions about the pages I want to create.  the method will be taken from this repo https://github.com/RefoundAI/lenny-skills.git Ask me questions to clarify my idea. This skill will live on this project.</div>
-  <div class="cols-2">
-    <div class="card"><h3 class="h3">המקור: lenny-skills</h3><p>גרסה 2.0: ‏76 סקילים, ולכל אחד תבניות וציטוטים מאורחים. רישיון MIT. Claude עשה לו clone לפני השאלה הראשונה.</p></div>
-    <div class="card"><h3 class="h3">למה הוא מתחבר</h3><p>האפליקציה ב-<code>apps/web</code>, הקומפוננטות, הטוקנים, והנתונים ב-<code>packages/data</code> — כולל ארבעת מצבי המשתמש.</p></div>
+  <h2 class="h2">פרומפט אחד. <span class="soft">שבעה פרמטרים.</span></h2>
+  <div class="pm-layout">
+    <div class="pm-term" data-click-next>
+      <div class="pm-chrome">
+        <span class="pm-who">דניאל כתב:</span>
+        <span class="pm-cmd">/skill-creator</span>
+        <span class="pm-hint">פרק אותו ←</span>
+      </div>
+      <div class="pm-body">
+        <div class="pm-prompt"><span class="seg" data-el="persona">i want to be a product manager</span> <span class="seg" data-el="purpose">that will help me create specs or PRDs</span> <span class="seg" data-el="triggers">and help me think about new features and new screens I want to build in this project.</span> <span class="seg" data-el="context">It will be connected to the code structure, the design system, and every context we have in this  repo.</span> <span class="seg" data-el="purpose">The main reason: help me characterize and make better decisions about the pages I want to create.</span>  <span class="seg" data-el="method">the method will be taken from this repo https://github.com/RefoundAI/lenny-skills.git Ask me questions to clarify my idea.</span> <span class="seg" data-el="context">This skill will live on this project.</span></div>
+        <div class="pm-addhead">מה שהיה חסר, והתשובות לשאלות השלימו ↓</div>
+        <div class="pm-add" data-el="tools"><span class="plus">+</span>Use the Notion MCP: every spec also goes to a Product Specs board, one card per page.<span class="src">מהתשובה לשאלה 1, ומשאלת ההמשך</span></div>
+        <div class="pm-add" data-el="success"><span class="plus">+</span>Done = a PRD, a 1-pager, a research direction and a designer handoff. Desktop first, with a mobile adaptation.<span class="src">מהתשובות לשאלות 1 ו-2</span></div>
+      </div>
+      <div class="pm-foot"><span class="ltr">process/01-skill-pm.md</span> · מילה במילה, כולל הטעויות</div>
+    </div>
+    <div class="pm-legend">
+      <div class="pm-item" data-el="persona"><span class="pk">01</span><span><span class="pt">Persona / Action</span><span class="pd">התפקיד שהוא לובש: לא "עוזר", אלא PM.</span></span></div>
+      <div class="pm-item" data-el="purpose"><span class="pk">02</span><span><span class="pt">Purpose</span><span class="pd">specs ו-PRDs, כדי להחליט טוב יותר על העמודים.</span></span></div>
+      <div class="pm-item" data-el="triggers"><span class="pk">03</span><span><span class="pt">Triggers</span><span class="pd">מתי הוא נכנס לפעולה: פיצ'ר חדש, מסך חדש.</span></span></div>
+      <div class="pm-item" data-el="context"><span class="pk">04</span><span><span class="pt">Context = K.B</span><span class="pd">הקוד, ה-design system וה-repo. וגם איפה הוא גר.</span></span></div>
+      <div class="pm-item" data-el="method"><span class="pk">05</span><span><span class="pt">Method</span><span class="pd">lenny-skills כמקור, ושאלות <em>לפני</em> שהוא כותב.</span></span></div>
+      <div class="pm-item" data-el="tools"><span class="pk">06</span><span><span class="pt">MCP &amp; Tools</span><span class="pd">Notion: board שמקבל כל spec.</span></span></div>
+      <div class="pm-item" data-el="success"><span class="pk">07</span><span><span class="pt">How success</span><span class="pd">ארבעה תוצרים. דסקטופ קודם, מובייל כהתאמה.</span></span></div>
+    </div>
   </div>
+  <div class="pm-note"></div>
+  <ol class="pm-notes" hidden>
+    <li>שישה משפטים. <strong>וכבר חמישה פרמטרים.</strong> לחצו ← כדי לראות איפה כל אחד יושב.</li>
+    <li><strong>Persona</strong> — לא "עוזר". <strong>תפקיד:</strong> product manager. זה משנה הכל.</li>
+    <li><strong>Purpose</strong> — מה הוא מייצר, ולמה זה שווה. שני חצאים, בשני משפטים.</li>
+    <li><strong>Triggers</strong> — "פיצ'ר חדש", "מסך חדש". ככה הוא יודע מתי להתעורר.</li>
+    <li><strong>Context</strong> — הקוד, ה-design system וה-repo. בלי המשפט הזה הוא PM גנרי מהאינטרנט.</li>
+    <li><strong>Method</strong> — מקור ללמוד ממנו, ו-<em>ask me questions</em>: שאלות לפני שהוא כותב.</li>
+    <li>ומה <strong>לא</strong> היה בפרומפט? כלים. Notion נכנס רק בתשובה לשאלה הראשונה.</li>
+    <li>וגם <strong>הגדרת הצלחה</strong>: ארבעה תוצרים, דסקטופ קודם. <strong>השאלות של <span class="ltr">/skill-creator</span> השלימו את מה שהפרומפט שכח.</strong></li>
+  </ol>
   <aside class="notes">
     הפרומפט מוצג כמו שדניאל הקליד אותו, כולל הטעויות. שימו לב כמה הוא פשוט: מה הסקיל עושה, למה הוא מחובר, למה הוא קיים ("help me characterize and make better decisions"), מאיפה לקחת את השיטה, ובקשה לשאול שאלות.
-    המקור, lenny-skills של Refound AI: גרסה 2.0, ‏76 סקילים, כל אחד SKILL.md עם קובץ תבניות ו-frameworks וקובץ ציטוטים מאורחים. רישיון MIT.
+    איך השקף עובד: כל ← מדליק פרמטר אחד, בפרומפט וברשימה. חמשת הראשונים כבר בפרומפט. שניים לא היו בו, והתשובות לשאלות ההבהרה השלימו אותם: Notion נכנס כשדניאל ענה על שאלה 1 ("וגם הכל יעבור למסמך תיעוד board בnotion"), ושאלת ההמשך פתחה את ה-board. ארבעת התוצרים ו"דסקטופ קודם" באו מהתשובות לשאלות 1 ו-2.
+    המקור, lenny-skills של Refound AI: גרסה 2.0, ‏76 סקילים, כל אחד SKILL.md עם קובץ תבניות ו-frameworks וקובץ ציטוטים מאורחים. רישיון MIT. Claude עשה לו clone לפני השאלה הראשונה.
     ה-PM צריך להתחבר ל-repo: apps/web (Home ו-Settings), ה-Header שבו "To do", "My Assets" ו-"Activity" מקשרים כולם ל-Home, הקומפוננטות, הטוקנים ב-packages/tokens, והנתונים ב-packages/data — כולל ארבעת מצבי המשתמש.
   </aside>
 </section>
@@ -157,18 +189,52 @@
   </aside>
 </section>
 
-<!-- 7 — Design research: the prompt -->
-<section class="slide" data-chapter="2">
+<!-- 7 — Design research: the prompt, parameter by parameter -->
+<section class="slide promptmap" data-chapter="2" data-steps="7" data-order="persona purpose method tools success triggers context">
   <p class="eyebrow">סקיל 2 · <span class="ltr">guardio-design-research</span> · הפרומפט</p>
-  <h2 class="h2">מחקר עיצובי: רפרנסים אמיתיים, ו"מוח" של אנליסט</h2>
-  <div class="prompt" style="white-space:pre-wrap; font-size:2.4vh"><span class="who">דניאל כתב:</span><span class="cmd">/skill-creator</span> create design research  skill that sees how our competitors design the features we want to build. It will connect to the Mobbin MCP and get real references. Its "brain" comes from a competitive-analyst agent. It will deliver HTML slides + attach the Mobbin references, so we can paste them into the presentation and into Figma. Ask me questions to make it better.
+  <h2 class="h2">פרומפט שני. <span class="soft">אותם שבעה פרמטרים.</span></h2>
+  <div class="pm-layout">
+    <div class="pm-term" data-click-next>
+      <div class="pm-chrome">
+        <span class="pm-who">דניאל כתב:</span>
+        <span class="pm-cmd">/skill-creator</span>
+        <span class="pm-hint">פרק אותו ←</span>
+      </div>
+      <div class="pm-body">
+        <div class="pm-prompt"><span class="seg" data-el="purpose">create design research  skill that sees how our competitors design the features we want to build.</span> <span class="seg" data-el="tools">It will connect to the Mobbin MCP and get real references.</span> <span class="seg" data-el="persona">Its "brain" comes from a competitive-analyst agent.</span> <span class="seg" data-el="success">It will deliver HTML slides + attach the Mobbin references, so we can paste them into the presentation and into Figma.</span> <span class="seg" data-el="method">Ask me questions to make it better.
 his method will be from this repo
-https://github.com/Owl-Listener/designer-skills.git</div>
-  <div class="cols-2">
-    <div class="card"><h3 class="h3">המקור: designer-skills</h3><p>‏111 סקילים בתשעה plugins, רישיון MIT. גם לו Claude עשה clone לפני השאלות.</p></div>
-    <div class="card"><h3 class="h3">מה יש ב-Mobbin MCP</h3><p>חיפוש מסכים ו-flows, collections, הערות על פריטים שמורים, ותמונה ברזולוציה גבוהה שהקישור אליה פג אחרי 30 יום.</p></div>
+https://github.com/Owl-Listener/designer-skills.git</span></div>
+        <div class="pm-addhead">מה שהיה חסר, ו-Claude השלים מה-repo ↓</div>
+        <div class="pm-add" data-el="triggers"><span class="plus">+</span>Start when guardio-pm hands over a research direction for a feature.<span class="src">ה-research direction שה-PM כותב</span></div>
+        <div class="pm-add" data-el="context"><span class="plus">+</span>Read the spec in docs/specs/, and build the deck in Guardio's tokens.<span class="src">מה-repo: ה-spec של ה-PM והטוקנים</span></div>
+      </div>
+      <div class="pm-foot"><span class="ltr">process/02-skill-design-research.md</span> · מילה במילה, כולל הטעויות</div>
+    </div>
+    <div class="pm-legend">
+      <div class="pm-item" data-el="persona"><span class="pk">01</span><span><span class="pt">Persona / Action</span><span class="pd">ה"מוח": אנליסט מתחרים.</span></span></div>
+      <div class="pm-item" data-el="purpose"><span class="pk">02</span><span><span class="pt">Purpose</span><span class="pd">איך מתחרים מעצבים את מה שאנחנו בונים.</span></span></div>
+      <div class="pm-item" data-el="triggers"><span class="pk">03</span><span><span class="pt">Triggers</span><span class="pd">מתי הוא מתחיל: כשה-PM מוסר research direction.</span></span></div>
+      <div class="pm-item" data-el="context"><span class="pk">04</span><span><span class="pt">Context = K.B</span><span class="pd">ה-spec ב-<span class="ltr">docs/specs/</span> והטוקנים של Guardio.</span></span></div>
+      <div class="pm-item" data-el="method"><span class="pk">05</span><span><span class="pt">Method</span><span class="pd">designer-skills כמקור, ושאלות <em>לפני</em> שהוא בונה.</span></span></div>
+      <div class="pm-item" data-el="tools"><span class="pk">06</span><span><span class="pt">MCP &amp; Tools</span><span class="pd">Mobbin MCP: רפרנסים אמיתיים, לא מומצאים.</span></span></div>
+      <div class="pm-item" data-el="success"><span class="pk">07</span><span><span class="pt">How success</span><span class="pd">שקפי HTML ורפרנסים, מוכנים למצגת ול-Figma.</span></span></div>
+    </div>
   </div>
+  <div class="pm-note"></div>
+  <ol class="pm-notes" hidden>
+    <li>שישה משפטים. <strong>וגם כאן חמישה פרמטרים.</strong> אבל לא אותם חמישה.</li>
+    <li><strong>Persona</strong> — ה"מוח" הוא אנליסט מתחרים. תפקיד עם שיטה, לא "חוקר" כללי.</li>
+    <li><strong>Purpose</strong> — לראות איך מתחרים מעצבים את מה שאנחנו עומדים לבנות.</li>
+    <li><strong>Method</strong> — שוב מקור ללמוד ממנו, ושוב בקשה לשאול שאלות.</li>
+    <li><strong>MCP &amp; Tools</strong> — הפעם הכלי כבר בפרומפט: Mobbin, ורפרנסים אמיתיים.</li>
+    <li><strong>How success</strong> — גם התוצר כתוב: שקפי HTML ורפרנסים, מוכנים למצגת ול-Figma.</li>
+    <li>ומה <strong>חסר</strong> הפעם? מתי הוא מתחיל. בשרשרת שלנו: כשה-PM מוסר research direction.</li>
+    <li>וגם <strong>Context</strong>. <strong>הפרומפט הראשון שכח כלים והגדרת הצלחה. השני שכח מתי ואיפה.</strong></li>
+  </ol>
   <aside class="notes">
+    איך השקף עובד: כל ← מדליק פרמטר אחד. חמישה כבר בפרומפט: Persona (ה"מוח"), Purpose, Method, Tools (Mobbin) ו-How success (השקפים והרפרנסים). שניים חסרים: Triggers ו-Context. הפעם התשובות לשאלות לא השלימו אותם — Claude השלים אותם מה-repo: הסקיל מתחיל מה-research direction שה-PM כותב ב-docs/specs/, והמצגת שלו בנויה בטוקנים של Guardio. הנקודה: כל אחד מהפרומפטים שכח שני פרמטרים אחרים.
+    המקור, designer-skills: ‏111 סקילים בתשעה plugins, רישיון MIT. גם לו Claude עשה clone לפני השאלות.
+    ב-Mobbin MCP: חיפוש מסכים ו-flows, collections, הערות על פריטים שמורים, ותמונה ברזולוציה גבוהה שהקישור אליה פג אחרי 30 יום.
     שוב פרומפט קצר: מה הסקיל עושה (רואה איך מתחרים מעצבים את מה שאנחנו עומדים לבנות), למה הוא מחובר (Mobbin MCP), מאיפה ה"מוח" (agent של אנליסט מתחרים), מה הוא מגיש (שקפי HTML ורפרנסים מ-Mobbin), ומאיפה השיטה.
     מתוך designer-skills הרלוונטיים היו: competitive-analysis ו-opportunity-framework, הפקודה ‎/benchmark, ‏jakobs-law, ‏parallel-concepts ו-presentation-deck.
     הכלים של Mobbin השפיעו ישירות על השאלות: בזכות ה-collections אפשר היה להציע collection משותף, ובגלל שקישורי התמונות פגים אחרי 30 יום — התמונות נשמרות ב-repo.
@@ -392,6 +458,30 @@ https://github.com/Owl-Listener/designer-skills.git</div>
 </section>
 
 </main>
+<script>
+// Prompt map slides (4 and 7): each step lights one parameter, in data-order. deck.js fires
+// deck:step on the slide; parameters that have a .pm-add line are the ones the prompt was missing.
+document.querySelectorAll('.slide.promptmap').forEach((s) => {
+  const order = s.dataset.order.split(' ')
+  const notes = [...s.querySelectorAll('.pm-notes > li')].map((li) => li.innerHTML)
+  const added = new Set([...s.querySelectorAll('.pm-add')].map((a) => a.dataset.el))
+  s.querySelectorAll('.pm-item').forEach((it) => it.classList.toggle('added', added.has(it.dataset.el)))
+  const note = s.querySelector('.pm-note'), hint = s.querySelector('.pm-hint')
+  const head = s.querySelector('.pm-addhead'), body = s.querySelector('.pm-body')
+  const render = (n) => {
+    const on = new Set(order.slice(0, n))
+    s.querySelectorAll('[data-el]').forEach((el) => el.classList.toggle('lit', on.has(el.dataset.el)))
+    const showsAdded = [...on].some((el) => added.has(el))
+    head.classList.toggle('lit', showsAdded)
+    note.innerHTML = `<span>${notes[n] || ''}</span>` // one flex child, so spaces around <strong> survive
+    note.classList.toggle('done', n > 0 && added.has(order[n - 1]))
+    hint.hidden = n >= order.length
+    body.scrollTo({ top: showsAdded ? body.scrollHeight : 0, behavior: 'smooth' })
+  }
+  s.addEventListener('deck:step', (e) => render(e.detail.step))
+  render(0)
+})
+</script>
 <script src="deck.js"></script>
 </body>
 </html>

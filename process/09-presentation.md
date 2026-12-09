@@ -87,6 +87,34 @@ Three questions (in Hebrew):
    - each comparison, in order: opening → three live previews in browser frames → "the differences" table → "one by one" with a preview you can scroll → "which one, when";
    - the mobile comparison ends with "on your phone" and the QR.
 
+**Round 3, 2026-12-09 (in Hebrew): the prompt, parameter by parameter.** Daniel shared a screenshot of the slide "פרומפט אחד. שבעה פרמטרים." from his Claude Code course deck (`workshop-skills.html`, Skill 01 · Penta PM · the prompt) and wrote:
+
+> הייתי רוצה לבנות את הפרופמט המלא שעשינו לכל סקייל שבנינו מאוד חשוב לי שזאת תהיה חוויה מלאה בדיוק ובודמה למה שעישנו
+
+One question: the look. The course slide is dark and purple; this deck is light, on Guardio's tokens. Claude recommended the same experience in Guardio's colours. Daniel chose **"בצבעי Guardio"**. After seeing the design (which parameters each prompt has, and where the missing lines come from), he added:
+
+> אז מבחינתי תבנה את הפרופמט שעשינו בדיוק שבנינו את הסקיליים האלה אני רוצה שהם יראו דוגמא בדיוק לאיך כותבים את הפרופמט לבניית הסקייל
+
+What changed:
+- **`skills.html`, slides 4 and 7** are now prompt-map slides. Their layout and interaction match the course slide:
+  - the prompt on a dark card, `/skill-creator`, word for word with its typos and double spaces;
+  - the seven parameters beside it (Persona, Purpose, Triggers, Context, Method, MCP & Tools, How success);
+  - each ← lights one parameter, both in the prompt and in the list, and the bar underneath explains it;
+  - at the end, the parameters the prompt was missing appear as green "+" lines, each with its source;
+  - only the next ← moves on to the next slide; → goes back a step.
+- **The PM prompt** (slide 4, "פרומפט אחד. שבעה פרמטרים."):
+  - Six sentences, five parameters.
+  - Missing: tools and a definition of done. Both "+" lines come from Daniel's answers: the Notion board (question 1 and the follow-up), and the four artifacts, desktop first (questions 1 and 2).
+- **The research prompt** (slide 7, "פרומפט שני. אותם שבעה פרמטרים."):
+  - Also six sentences and five parameters, but a different five: it has Mobbin and the deliverable.
+  - Missing: when it starts, and what it reads. The answers did not fill these. Claude did, from the repo: the PM's research direction in `docs/specs/`, and Guardio's tokens. The slide says so.
+  - It ends on the point: the first prompt forgot tools and success, the second forgot when and where.
+- **The old slides' cards** (the sources, what the PM connects to, the Mobbin tools) moved into the speaker notes.
+- **`deck.js`:** steps inside a slide. `data-steps="7"` takes seven presses before the deck moves on, and fires `deck:step` on the slide. Entering backward starts at the last step. A click on an element with `data-click-next` always goes forward; the prompt card has it, as in the course. Slides without steps behave as before.
+- **`deck.css`:** a "Prompt map" section.
+  - **Colours,** all from the tokens: persona zinc, purpose green, method blue, triggers/tools amber, context/success coral. On each slide only one of each shared pair is in the prompt; the other is an addition, and additions are always green.
+  - **Sizes** use 1% of the slide's height (`--u`) instead of `vh`, so the card holds on 16:10 and ultra-wide screens too.
+
 ## 7. Evidence
 
 - **Hub:** at 1440×900 all four tabs work, the second row appears only on the comparisons, and the active tab scrolls into view on narrower screens.
@@ -105,6 +133,17 @@ Three questions (in Hebrew):
   - Addresses:
     - The hub: https://danielboaron23.github.io/guardio-workshop/presentation/
     - What the QR opens: https://danielboaron23.github.io/guardio-workshop/todos-mobile/
+- **Prompt-map slides (round 3), checked locally on `docs/` served at port 9123:**
+  - **Steps:**
+    - Both slides step 0 → 7: the right segments, list items, "+" lines and bar text at every step.
+    - The hint hides at the last step.
+    - From slide 3: ← enters slide 4 at step 0. Seven presses light all seven parameters, and the next press goes to slide 5. → from slide 5 returns to slide 4 at step 7, and back to step 0, then to slide 3.
+    - A click on the prompt card (on the right half) moves forward.
+    - The first and last slides don't wrap.
+  - **Fit:** with every addition showing, the prompt card does not scroll and the list doesn't clip. Checked at 1920×1080, 1600×900, 1512×900, 1440×900, 1280×800, 1024×768 and 2560×1080, and inside the hub in the narrow browser pane (582×670).
+  - **Unchanged:** the workflow deck (26 slides) still steps normally. The hub loads `skills.html` with 13 slides and two prompt maps. No console errors.
+  - **The prompts:** they match `process/01` and `process/02` word for word.
+  - **Not yet published:** this round has not been pushed to GitHub Pages.
 
 ## 8. What did not work
 
@@ -115,4 +154,9 @@ Three questions (in Hebrew):
 - **A shared browser tab.** Deck 2's agent and Claude used the same browser tab, and the agent's tab jumped to the hub mid-check. It finished in its own tab.
 - **Q&A wording in the decks.** The clarifying questions are logged as English summaries of questions asked in Hebrew, so both decks show Hebrew renderings, not quotes. Only Daniel's prompts and his two recorded Hebrew lines are quoted word for word.
 - **The first push was rejected.** `main` on GitHub had a newer merged pull request (blue stat card borders on Home). The three local commits were rebased on top of it, with no conflicts. `docs/app` was rebuilt so the published app includes that change, then pushed without force.
+- **Round 3, first render:**
+  - **The hidden narration list showed on the slide.** The deck's CSS sets every list to `display: grid`, which overrides `hidden`. Now hidden in `deck.css`.
+  - **The bar lost the spaces around bold words,** because it is a flex container, the same bug as a detached comma in the course deck. Each step's text is now wrapped in one span.
+- **Round 3, fit:** at 1440×900 the PM prompt overflowed its card by 46 px, and at 2560×1080 by 78 px. The deck sizes text by the window's height, and its padding by the window's width, and neither is the slide's size on those screens. The prompt map now sizes itself by the slide.
+- **Round 3, screenshots lagged** a step behind the page in the browser pane. Each state was confirmed in the DOM before taking the screenshot again.
 - **Mobbin screenshots on a public page.** The research images (`docs/research/todos-page/refs/`) are now on a public page through GitHub Pages.
