@@ -1,5 +1,5 @@
 // Tiny hash router — enough for a small demo app, no dependency.
-import type { SettingsTabId, UserStateId } from '@guardio/data'
+import { ACCOUNT_SECTIONS, type AccountSectionId, type UserStateId } from '@guardio/data'
 import { useSyncExternalStore } from 'react'
 
 /** The three To-dos concepts (docs/specs/todos-page.md, research directions A/B/C). */
@@ -10,7 +10,7 @@ export type TodosPreview = 'live' | 'loading' | 'error' | 'allFixed'
 
 export type Route =
   | { page: 'home' }
-  | { page: 'settings'; tab: SettingsTabId }
+  | { page: 'settings'; section: AccountSectionId }
   | { page: 'todos'; concept: TodosConcept; tab: TodosTab; state?: UserStateId; preview: TodosPreview }
 
 const subscribe = (cb: () => void) => {
@@ -22,12 +22,19 @@ const CONCEPTS: TodosConcept[] = ['a', 'b', 'c']
 const TABS: TodosTab[] = ['open', 'later', 'fixed']
 const PREVIEWS: TodosPreview[] = ['live', 'loading', 'error', 'allFixed']
 const STATES: UserStateId[] = ['onboarding', 'activated', 'nothingInstalled', 'atRisk']
+/** Old Settings tab links (#/settings/subscription …) land on the matching Account section. */
+const LEGACY_SECTIONS: Record<string, AccountSectionId> = { subscription: 'plan' }
+
+function toSection(id: string | undefined): AccountSectionId {
+  const section = id ? (LEGACY_SECTIONS[id] ?? id) : 'plan'
+  return ACCOUNT_SECTIONS.some((s) => s.id === section) ? (section as AccountSectionId) : 'plan'
+}
 
 export function useRoute(): Route {
   const hash = useSyncExternalStore(subscribe, () => window.location.hash)
   const [path, query = ''] = hash.split('?')
   const [, page, a, b] = path.split('/')
-  if (page === 'settings') return { page, tab: (a || 'profile') as SettingsTabId }
+  if (page === 'settings') return { page, section: toSection(a) }
   if (page === 'todos') {
     const params = new URLSearchParams(query)
     const concept = CONCEPTS.includes(a as TodosConcept) ? (a as TodosConcept) : 'b'
@@ -41,7 +48,7 @@ export function useRoute(): Route {
 
 export const href = {
   home: '#/',
-  settings: (tab: SettingsTabId = 'profile') => `#/settings/${tab}`,
+  settings: (section: AccountSectionId = 'plan') => `#/settings/${section}`,
   /** Concept B is concept 1, the default for the header's "To do". */
   todos: (
     concept: TodosConcept = 'b',

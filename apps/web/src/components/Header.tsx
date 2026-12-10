@@ -18,23 +18,28 @@ const NAV: { id: NavId; label: string; href: string; menu?: boolean; count?: num
   { id: 'activity', label: 'Activity', href: href.home },
 ]
 
-/** `minimal` is the Settings header from Figma: logo only. `active` marks the current page. */
-export function Header({ minimal = false, active = 'home' }: { minimal?: boolean; active?: NavId }) {
+/**
+ * `minimal` is the old Settings header from Figma: logo only. `active` marks the current page;
+ * `account` marks the avatar, which leads to the Account page.
+ */
+export function Header({ minimal = false, active = 'home' }: { minimal?: boolean; active?: NavId | 'account' }) {
   return (
-    <header className={`flex ${minimal ? "h-[72px]" : "h-[81px]"} items-center justify-between border-b border-accent bg-background px-8`}>
-      <div className="flex items-center gap-10">
-        <a href={href.home} aria-label="Guardio home">
+    <header
+      className={`flex ${minimal ? 'h-[72px]' : 'min-h-[81px]'} items-center justify-between gap-4 border-b border-accent bg-background px-4 md:px-8`}
+    >
+      <div className="flex min-w-0 flex-1 items-center gap-4 md:gap-10">
+        <a href={href.home} aria-label="Guardio home" className="shrink-0">
           <img src={logo} alt="Guardio" />
         </a>
         {!minimal && (
-          <nav className="flex items-center gap-3">
+          <nav className="flex min-w-0 items-center gap-3 overflow-x-auto">
             {NAV.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 aria-current={item.id === active ? 'page' : undefined}
                 aria-label={item.count ? `${item.label}, ${item.count} open` : undefined}
-                className={`flex items-center ${item.count ? 'gap-2' : 'gap-1'} rounded-sm px-4 py-2 text-body-lg text-text-primary ${
+                className={`flex shrink-0 items-center ${item.count ? 'gap-2' : 'gap-1'} rounded-sm px-4 py-2 whitespace-nowrap text-body-lg text-text-primary ${
                   item.id === active ? 'bg-accent font-medium' : 'hover:bg-surface'
                 }`}
               >
@@ -47,19 +52,20 @@ export function Header({ minimal = false, active = 'home' }: { minimal?: boolean
         )}
       </div>
       {!minimal && (
-        <div className="flex items-center gap-5">
-          <span className="rounded-lg bg-issue-bg px-2.5 py-0.5 text-body-md font-medium text-issue-text">
+        <div className="flex shrink-0 items-center gap-5">
+          <span className="hidden rounded-lg md:inline bg-issue-bg px-2.5 py-0.5 text-body-md font-medium text-issue-text">
             Beta
           </span>
-          <button type="button" aria-label="Help" className="cursor-pointer">
+          <button type="button" aria-label="Help" className="hidden cursor-pointer md:block">
             <img src={help} alt="" />
           </button>
           {/* Not in Figma: the design has no entry point to Settings on desktop. */}
           <a
             href={href.settings()}
-            aria-label="Account settings"
-            title="Account settings"
-            className="rounded-full hover:opacity-80"
+            aria-label="Account"
+            title="Account"
+            aria-current={active === 'account' ? 'page' : undefined}
+            className={`rounded-full hover:opacity-80 ${active === 'account' ? 'ring-2 ring-border-selected ring-offset-2' : ''}`}
           >
             <Avatar tone="amber">
               {account.firstName[0]}

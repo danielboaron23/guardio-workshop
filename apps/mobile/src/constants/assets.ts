@@ -37,6 +37,11 @@ export const assets = {
   chevronDown: require('@guardio/assets/settings/chevron-down.svg'),
   settingsMail: require('@guardio/assets/settings/mail.svg'),
   settingsCall: require('@guardio/assets/settings/call.svg'),
+  settingsCheck: require('@guardio/assets/settings/check-circle.svg'),
+  settingsDollar: require('@guardio/assets/settings/dollar-circle.svg'),
+  settingsVisa: require('@guardio/assets/settings/visa.svg'),
+  settingsReceipt: require('@guardio/assets/settings/receipt-dollar.svg'),
+  settingsLogout: require('@guardio/assets/settings/logout.svg'),
   // logos + avatars
   spotify: require('@guardio/assets/home/logo-spotify.png'),
   facebook: require('@guardio/assets/home/logo-facebook.svg'),
