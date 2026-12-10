@@ -1,21 +1,32 @@
-// Account tab = Settings on mobile. Tabs: Profile is built; Subscription is a workshop exercise.
-// Protection Settings is hidden on mobile (see the note in the Figma file).
-import { SETTINGS_TABS, type SettingsTabId } from '@guardio/data';
+// Account tab — one scrolling screen (design canvas "Account — mobile").
+// Protection settings are desktop-only, so they are left out here.
+import { subscription } from '@guardio/data';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { TAB_BAR_SPACE } from '@/components/app-tabs';
 import { Icon } from '@/components/icon';
-import { Profile } from '@/components/settings/profile';
-import { font, textStyle, theme } from '@/constants/theme';
+import {
+  BillingList,
+  ConfirmSheet,
+  EmailPreferences,
+  FamilyList,
+  HelpList,
+  PlanCard,
+  ProfileForm,
+  Section,
+  SecurityList,
+} from '@/components/settings/account-sections';
+import { textStyle, theme } from '@/constants/theme';
 
-const MOBILE_TABS = SETTINGS_TABS.filter((tab) => !tab.desktopOnly);
+type Sheet = 'logout' | 'cancel' | null;
 
-export default function SettingsScreen() {
+export default function AccountScreen() {
   const insets = useSafeAreaInsets();
-  const [tab, setTab] = useState<SettingsTabId>('profile');
+  const [sheet, setSheet] = useState<Sheet>(null);
+  const close = () => setSheet(null);
 
   return (
     <View style={styles.screen}>
@@ -25,34 +36,56 @@ export default function SettingsScreen() {
       </View>
 
       <ScrollView
-        contentContainerStyle={{ paddingBottom: insets.bottom + TAB_BAR_SPACE + theme.spacing[8] }}
+        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + TAB_BAR_SPACE + theme.spacing[8] }]}
         showsVerticalScrollIndicator={false}>
-        <View style={styles.tabsWrap}>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs}>
-            {MOBILE_TABS.map((t) => {
-              const selected = t.id === tab;
-              return (
-                <Pressable
-                  key={t.id}
-                  onPress={() => setTab(t.id)}
-                  accessibilityRole="tab"
-                  accessibilityState={{ selected }}
-                  style={[styles.tab, selected && styles.tabSelected]}>
-                  <Text style={[textStyle('body-lg'), font(selected ? 600 : 400)]}>{t.label}</Text>
-                </Pressable>
-              );
-            })}
-          </ScrollView>
+        <View style={styles.title}>
+          <Text accessibilityRole="header" style={textStyle('headline-md', 'textStrong')}>
+            Account
+          </Text>
+          <Text style={textStyle('body-md', 'textSecondary')}>Your plan, billing, profile and emails.</Text>
         </View>
 
-        <View style={styles.cards}>
-          {tab === 'profile' ? (
-            <Profile />
-          ) : (
-            <Text style={[textStyle('body-lg', 'textSecondary'), styles.empty]}>Coming soon</Text>
-          )}
-        </View>
+        <PlanCard onCancel={() => setSheet('cancel')} />
+        <Section title="Billing">
+          <BillingList />
+        </Section>
+        <Section title="Profile">
+          <ProfileForm />
+        </Section>
+        <Section title="Sign-in and security">
+          <SecurityList onLogout={() => setSheet('logout')} />
+        </Section>
+        <Section title="Emails from Guardio" description="Choose which emails we send you.">
+          <EmailPreferences />
+        </Section>
+        <Section
+          title={`Family members (${subscription.membersUsed} of ${subscription.membersMax})`}
+          description="Everyone on your plan gets the same protection.">
+          <FamilyList />
+        </Section>
+        <Section title="Get help">
+          <HelpList />
+        </Section>
       </ScrollView>
+
+      <ConfirmSheet
+        open={sheet === 'logout'}
+        title="Log out of Guardio?"
+        body="Protection turns off in this app until you log in again."
+        confirmLabel="Log out"
+        cancelLabel="Stay logged in"
+        onConfirm={close}
+        onClose={close}
+      />
+      <ConfirmSheet
+        open={sheet === 'cancel'}
+        title="Cancel your Family plan?"
+        body={`You and your family stay protected until ${subscription.nextBilling}. After that, Guardio stops protecting everyone on the plan.`}
+        confirmLabel="Keep my plan"
+        cancelLabel="Cancel subscription"
+        onConfirm={close}
+        onClose={close}
+      />
     </View>
   );
 }
@@ -66,10 +99,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: theme.color.accent,
   },
-  tabsWrap: { marginTop: theme.spacing[2], marginLeft: theme.spacing[5] },
-  tabs: { minWidth: '100%', borderBottomWidth: 2, borderBottomColor: theme.color.border, paddingRight: theme.spacing[5] },
-  tab: { padding: theme.spacing[4], marginBottom: -2, borderBottomWidth: 2, borderBottomColor: 'transparent' },
-  tabSelected: { borderBottomColor: theme.color.borderSelected },
-  cards: { padding: theme.spacing[5], paddingTop: theme.spacing[6], gap: theme.spacing[5] },
-  empty: { textAlign: 'center', paddingVertical: theme.spacing[12] },
+  content: { padding: theme.spacing[5], gap: theme.spacing[8] },
+  title: { gap: theme.spacing[1], paddingHorizontal: theme.spacing[1] },
 });

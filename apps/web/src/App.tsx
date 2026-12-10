@@ -10,8 +10,8 @@ function App() {
   if (route.page === 'settings') {
     return (
       <div className="min-h-svh bg-surface">
-        <Header minimal />
-        <Settings tab={route.tab} />
+        <Header active="account" />
+        <Settings section={route.section} />
       </div>
     )
   }

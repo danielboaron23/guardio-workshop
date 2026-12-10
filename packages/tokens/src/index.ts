@@ -36,7 +36,7 @@ export const color = {
   destructiveForeground: '#ffffff',
   info: '#2563eb',
   infoSubtle: '#dbeafe',
-  switchOff: '#d4d4d8', // toggle track when off
+  switchOff: '#71717a', // toggle track when off — zinc-500, 4.8:1 on white (zinc-300 failed WCAG 1.4.11)
   infoStrong: '#1e40af', // Figma "tailwind-colors/blue/800" — text on infoSubtle
   issueText: '#1d4ed8', // Figma "Badge & Banner/Issue/Text - Blue 700"
   issueBg: '#eff6ff', // Figma "Badge & Banner/Issue/BG - Blue 50"

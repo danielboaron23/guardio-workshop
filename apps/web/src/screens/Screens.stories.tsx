@@ -24,11 +24,11 @@ export const HomeScreen: Story = {
   ),
 }
 
-const settings = (tab: 'profile' | 'subscription' | 'protection'): Story => ({
+const settings = (section: 'plan' | 'profile' | 'protection'): Story => ({
   render: () => (
     <div className="min-h-svh bg-surface">
-      <Header minimal />
-      <Settings tab={tab} />
+      <Header active="account" />
+      <Settings section={section} />
     </div>
   ),
 })
@@ -46,6 +46,6 @@ export const TodosConceptA: Story = { name: 'To-dos / Concept A (Next up)', ...t
 export const TodosConceptB: Story = { name: 'To-dos / Concept B (Top three)', ...todos('b') }
 export const TodosConceptC: Story = { name: 'To-dos / Concept C (Fix by kind)', ...todos('c') }
 
-export const SettingsProfile: Story = { name: 'Settings / Profile', ...settings('profile') }
-export const SettingsSubscription: Story = { name: 'Settings / Subscription', ...settings('subscription') }
-export const SettingsProtection: Story = { name: 'Settings / Protection', ...settings('protection') }
+export const AccountPlan: Story = { name: 'Account / Plan', ...settings('plan') }
+export const AccountProfile: Story = { name: 'Account / Profile', ...settings('profile') }
+export const AccountProtection: Story = { name: 'Account / Protection settings', ...settings('protection') }
